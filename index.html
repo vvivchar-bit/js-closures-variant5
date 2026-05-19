@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скінченний автомат | Практична робота 9</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="topbar">
+            <div>
+                <p class="work-label">Практична робота 9 · Варіант 5</p>
+                <h1>Скінченний автомат і фабрика декораторів</h1>
+                <p class="subtitle">
+                    Демонстрація замикань, приватного стану, module pattern, IIFE, хуків станів та декораторів функцій.
+                </p>
+            </div>
+
+            <div class="state-card">
+                <span>Поточний стан дверей</span>
+                <strong id="currentState">зачинено</strong>
+            </div>
+        </header>
+
+        <section class="main-grid">
+            <section class="panel door-panel">
+                <div class="section-title">
+                    <span class="number">01</span>
+                    <div>
+                        <h2>Скінченний автомат дверей</h2>
+                        <p>Керуйте переходами між станами: зачинено, відкривається, відкрито, зачиняється, заблоковано.</p>
+                    </div>
+                </div>
+
+                <div id="doorVisual" class="door-area state-closed">
+                    <div class="door-frame">
+                        <div class="door-leaf"></div>
+                    </div>
+                    <p id="stateDescription">Двері зачинені. Їх можна відкрити або заблокувати.</p>
+                </div>
+
+                <div class="transition-buttons">
+                    <button data-event="open">Відкрити</button>
+                    <button data-event="finishOpening">Завершити відкриття</button>
+                    <button data-event="close">Зачинити</button>
+                    <button data-event="finishClosing">Завершити зачинення</button>
+                    <button data-event="lock">Заблокувати</button>
+                    <button data-event="unlock">Розблокувати</button>
+                </div>
+            </section>
+
+            <section class="panel decorator-panel">
+                <div class="section-title">
+                    <span class="number">02</span>
+                    <div>
+                        <h2>Фабрика декораторів</h2>
+                        <p>Декоратори додають до функцій логування, валідацію, повторні спроби та обмеження часу.</p>
+                    </div>
+                </div>
+
+                <div class="input-grid">
+                    <label>
+                        Email користувача
+                        <input id="emailInput" type="text" value="user@example.com">
+                    </label>
+
+                    <label>
+                        Сума замовлення
+                        <input id="amountInput" type="number" value="1500">
+                    </label>
+
+                    <label>
+                        Кількість помилок перед успіхом
+                        <input id="failuresInput" type="number" min="0" value="2">
+                    </label>
+
+                    <label>
+                        Таймаут, мс
+                        <input id="timeoutInput" type="number" min="100" value="1200">
+                    </label>
+                </div>
+
+                <div class="decorator-buttons">
+                    <button id="loggingBtn">Логування</button>
+                    <button id="validationBtn">Валідація</button>
+                    <button id="retryBtn">Повторні спроби</button>
+                    <button id="timeoutBtn">Обмеження часу</button>
+                    <button id="fullDemoBtn">Повний приклад</button>
+                </div>
+            </section>
+        </section>
+
+        <section class="logs-grid">
+            <section class="panel">
+                <div class="log-title">
+                    <div>
+                        <h2>Журнал переходів</h2>
+                        <p>Тут видно роботу `transition`, `onEnter` та `onExit`.</p>
+                    </div>
+                    <button id="clearStateLogBtn" class="small-button">Очистити</button>
+                </div>
+                <div id="stateLog" class="log-box"></div>
+            </section>
+
+            <section class="panel">
+                <div class="log-title">
+                    <div>
+                        <h2>Журнал декораторів</h2>
+                        <p>Тут показані результати декораторів функцій.</p>
+                    </div>
+                    <button id="clearDecoratorLogBtn" class="small-button">Очистити</button>
+                </div>
+                <div id="decoratorLog" class="log-box"></div>
+            </section>
+        </section>
+
+        <section class="panel tests-panel">
+            <div class="log-title">
+                <div>
+                    <h2>Unit тести</h2>
+                    <p>Перевірка скінченного автомата та декораторів.</p>
+                </div>
+                <button id="runTestsBtn">Запустити тести</button>
+            </div>
+
+            <pre id="testOutput">Натисніть кнопку, щоб запустити unit тести.</pre>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="tests.js"></script>
+</body>
+</html>
